@@ -3,6 +3,95 @@
 [English](#english) | [中文](#中文)
 
 ---
+## English
+
+An intelligent search agent based on the ReAct (Reasoning + Acting) framework, using DeepSeek LLM + SerpAPI for multi-step reasoning search.
+
+### Features
+
+- **ReAct Framework**: Multi-step reasoning through Thought → Action → Observation loop
+- **Smart Search**: Automatically determines when to search, selects precise keywords
+- **Streaming Output**: Real-time display of LLM thinking process
+- **Rich UI**: Colorful terminal output
+
+### Project Structure
+
+```
+search-agent/
+├── main.py        # CLI entry point
+├── react_agent.py # ReAct Agent core logic
+├── tools.py       # Search tool (SerpAPI)
+├── llm.py         # DeepSeek LLM wrapper
+├── config.py      # Configuration file
+└── requirements.txt
+```
+
+### Quick Start
+
+#### 1. Clone the project
+
+```bash
+git clone <your-repo-url>
+cd search-agent
+```
+
+#### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+#### 3. Configure API Keys
+
+Edit `config.py` and add your API Keys:
+
+```python
+# DeepSeek API configuration
+DEEPSEEK_API_KEY = "your-deepseek-api-key"
+
+# SerpAPI configuration
+SERPAPI_KEY = "your-serpapi-key"
+```
+
+- [Get DeepSeek API Key](https://platform.deepseek.com/)
+- [Get SerpAPI Key](https://serpapi.com/)
+
+#### 4. Run
+
+```bash
+python main.py
+```
+
+### Usage Example
+
+```
+🙋 Your question> What are the new features of Python 3.12?
+
+── Step 1 LLM Thinking ──
+💭 Thought: I need to search for Python 3.12 new features to give an accurate answer.
+🔍 Action: search[Python 3.12 new features]
+📋 Observation: [...search results...]
+✅ Final Answer: [complete answer]
+```
+
+Type `quit` or `exit` to quit.
+
+### Configuration
+
+| Parameter | Description | Default |
+|-----------|-------------|---------|
+| `MAX_REACT_STEPS` | Max reasoning steps | 6 |
+| `SEARCH_MAX_RESULTS` | Search results per query | 3 |
+| `TEMPERATURE` | LLM temperature | 0.0 |
+| `MAX_TOKENS` | Max tokens | 2048 |
+
+### Tech Stack
+
+- **LLM**: DeepSeek (OpenAI-compatible)
+- **Search**: SerpAPI (Google Search)
+- **Terminal**: Rich (Colorful output)
+
+---
 
 ## 中文
 
@@ -92,95 +181,6 @@ python main.py
 - **搜索**: SerpAPI (Google 搜索)
 - **终端**: Rich (彩色输出)
 
----
-
-## English
-
-An intelligent search agent based on the ReAct (Reasoning + Acting) framework, using DeepSeek LLM + SerpAPI for multi-step reasoning search.
-
-### Features
-
-- **ReAct Framework**: Multi-step reasoning through Thought → Action → Observation loop
-- **Smart Search**: Automatically determines when to search, selects precise keywords
-- **Streaming Output**: Real-time display of LLM thinking process
-- **Rich UI**: Colorful terminal output
-
-### Project Structure
-
-```
-search-agent/
-├── main.py        # CLI entry point
-├── react_agent.py # ReAct Agent core logic
-├── tools.py       # Search tool (SerpAPI)
-├── llm.py         # DeepSeek LLM wrapper
-├── config.py      # Configuration file
-└── requirements.txt
-```
-
-### Quick Start
-
-#### 1. Clone the project
-
-```bash
-git clone <your-repo-url>
-cd search-agent
-```
-
-#### 2. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-#### 3. Configure API Keys
-
-Edit `config.py` and add your API Keys:
-
-```python
-# DeepSeek API configuration
-DEEPSEEK_API_KEY = "your-deepseek-api-key"
-
-# SerpAPI configuration
-SERPAPI_KEY = "your-serpapi-key"
-```
-
-- [Get DeepSeek API Key](https://platform.deepseek.com/)
-- [Get SerpAPI Key](https://serpapi.com/)
-
-#### 4. Run
-
-```bash
-python main.py
-```
-
-### Usage Example
-
-```
-🙋 Your question> What are the new features of Python 3.12?
-
-── Step 1 LLM Thinking ──
-💭 Thought: I need to search for Python 3.12 new features to give an accurate answer.
-🔍 Action: search[Python 3.12 new features]
-📋 Observation: [...search results...]
-✅ Final Answer: [complete answer]
-```
-
-Type `quit` or `exit` to quit.
-
-### Configuration
-
-| Parameter | Description | Default |
-|-----------|-------------|---------|
-| `MAX_REACT_STEPS` | Max reasoning steps | 6 |
-| `SEARCH_MAX_RESULTS` | Search results per query | 3 |
-| `TEMPERATURE` | LLM temperature | 0.0 |
-| `MAX_TOKENS` | Max tokens | 2048 |
-
-### Tech Stack
-
-- **LLM**: DeepSeek (OpenAI-compatible)
-- **Search**: SerpAPI (Google Search)
-- **Terminal**: Rich (Colorful output)
 
 ### License
 
